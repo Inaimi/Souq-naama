@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>سوق النعامة - بيع وشراء داخل ولاية النعامة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="منصة بسيطة لعرض إعلانات البيع والشراء داخل ولاية النعامة فقط.">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #0b1220;
+      --primary: #16a34a;
+      --primary-soft: rgba(22,163,74,0.15);
+      --accent: #22c55e;
+      --accent-soft: rgba(34,197,94,0.15);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: rgba(148,163,184,0.25);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(15,23,42,0.85);
+      --transition: 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", system-ui, sans-serif;
+      background: radial-gradient(circle at top,#1f2937 0,#020617 50%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(2,6,23,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.8rem 0;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .logo-pill {
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0,#bbf7d0,#16a34a);
+      display: flex; align-items: center; justify-content: center;
+      color: #022c22; font-size: 0.85rem;
+      box-shadow: 0 0 12px rgba(34,197,94,0.7);
+    }
+    .logo span.highlight { color: var(--accent); }
+    .nav-links {
+      display: flex; gap: 1rem; font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(148,163,184,0.18); }
+    .btn {
+      border-radius: 999px; border: 1px solid transparent;
+      padding: 0.45rem 1.1rem;
+      cursor: pointer;
+      font-family: inherit; font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg,#16a34a,#22c55e);
+      color: #022c22;
+      box-shadow: 0 10px 25px rgba(22,163,74,0.6);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(22,163,74,0.8); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(15,23,42,0.9);
+    }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero { padding: 2.6rem 0 2.0rem; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: minmax(0,1fr); } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: rgba(15,23,42,0.7);
+      font-size: 0.8rem; color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px; border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34,197,94,0.8);
+    }
+    .hero-title {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      margin-bottom: 0.4rem;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg,#22c55e,#4ade80);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.1rem;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 0.7rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero-note {
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .hero-note span { color: var(--accent); }
+
+    .hero-card {
+      background: radial-gradient(circle at top,#14532d,#020617 60%);
+      border-radius: 18px;
+      border: 1px solid rgba(34,197,94,0.7);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+    }
+
+    /* Sections */
+    section { padding: 2.4rem 0; }
+    .section-header { margin-bottom: 1.3rem; }
+    .section-eyebrow {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.25rem;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 1.3rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 1.1rem;
+    }
+    @media (max-width: 880px) {
+      .grid-2 { grid-template-columns: minmax(0,1fr); }
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-3 { grid-template-columns: minmax(0,1fr); }
+    }
+
+    .card {
+      background: rgba(15,23,42,0.95);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 32px rgba(15,23,42,0.9);
+      transition: var(--transition);
+    }
+    .card:hover { border-color: rgba(74,222,128,0.9); transform: translateY(-3px); }
+    .card-icon { margin-bottom: 0.4rem; font-size: 1.1rem; }
+    .card-title { font-size: 1rem; margin-bottom: 0.3rem; }
+    .card-text { font-size: 0.9rem; color: var(--muted); }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.8rem; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: minmax(0,1fr); } }
+    label { font-size: 0.8rem; margin-bottom: 0.15rem; display: block; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.4rem 0.6rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.95);
+      color: var(--text);
+      font-family: inherit; font-size: 0.85rem;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+
+    /* Ads list */
+    .ad-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .ad-price {
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+    .ad-contact {
+      font-size: 0.8rem;
+      margin-top: 0.15rem;
+    }
+    .ad-chip {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      padding: 0.14rem 0.5rem;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.1rem 0 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #020617;
+    }
+    .footer-grid {
+      display: flex; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="logo">
+        <div class="logo-pill">SN</div>
+        <span>سوق <span class="highlight">النعامة</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#add-ad">إضافة إعلان</a>
+        <a href="#latest-ads">أحدث الإعلانات</a>
+        <a href="#how-it-works">كيف يعمل؟</a>
+      </nav>
+      <button class="btn btn-primary" onclick="scrollToId('add-ad')">
+        أضف إعلانك الآن
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            منصة بسيطة للبيع والشراء داخل ولاية النعامة فقط
+          </div>
+          <h1 class="hero-title">
+            بيع وشراء بسهولة داخل<br>
+            <span>ولاية النعامة</span>
+          </h1>
+          <p class="hero-subtitle">
+            أنشر ما تريد بيعه، أو أعلن عن شيء تبحث عنه، مع توضيح السعر وبلديتك ورقم التواصل.
+            الهدف أن يكون هذا السوق مخصص لأهل <strong>النعامة</strong> فقط، بعيدًا عن التعقيد.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToId('add-ad')">
+              أضف إعلان بيع / شراء
+            </button>
+            <button class="btn btn-ghost" onclick="scrollToId('latest-ads')">
+              شاهد أحدث الإعلانات
+            </button>
+          </div>
+          <p class="hero-note">
+            <span>ملاحظة:</span> النسخة الحالية تجريبية – الإعلانات تُكتب يدويًا في الكود والمعاينة فقط على جهازك.
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <strong>كيف يستفيد منها أهل النعامة؟</strong><br><br>
+          - شخص يريد بيع هاتف، سيارة، أثاث، أو تأجير شقة.<br>
+          - شخص آخر يبحث عن شيء معيّن داخل ولايتك.<br><br>
+          هذا السوق يجمعكم في مكان واحد: إعلان واضح + رقم هاتف، والتواصل يكون مباشرة بينكم.
+        </aside>
+      </div>
+    </section>
+
+    <!-- إضافة إعلان -->
+    <section id="add-ad">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-eyebrow">إضافة إعلان</div>
+          <h2 class="section-title">أضف إعلان بيع أو طلب شراء داخل النعامة</h2>
+          <p class="section-subtitle">
+            النموذج التالي واجهة فقط (Front-end). يمكنك استعماله الآن لمعاينة شكل إعلانك.
+            لاحقًا يمكن ربطه بقاعدة بيانات (مثل Firebase) ليتم حفظ الإعلانات فعليًا.
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3 class="card-title">نموذج الإعلان</h3>
+            <p class="card-text" style="margin-bottom:0.6rem;">
+              املأ الحقول التالية لتجهيز إعلانك:
+            </p>
+            <form onsubmit="previewAd(event)" style="display:flex;flex-direction:column;gap:0.7rem;font-size:0.9rem;">
+              <div class="form-grid">
+                <div>
+                  <label for="ad-title">عنوان الإعلان</label>
+                  <input id="ad-title" type="text" placeholder="مثال: بيع هاتف سامسونغ A52 بحالة جيدة" required>
+                </div>
+                <div>
+                  <label for="ad-type">نوع الإعلان</label>
+                  <select id="ad-type" required>
+                    <option value="بيع">بيع</option>
+                    <option value="شراء">شراء (طلب)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div>
+                  <label for="ad-category">الفئة</label>
+                  <select id="ad-category">
+                    <option value="إلكترونيات">إلكترونيات</option>
+                    <option value="سيارات">سيارات</option>
+                    <option value="عقارات">عقارات</option>
+                    <option value="أثاث">أثاث</option>
+                    <option value="أخرى">أخرى</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ad-price">السعر (دج)</label>
+                  <input id="ad-price" type="number" min="0" placeholder="مثال: 25000">
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div>
+                  <label for="ad-city">البلدية داخل ولاية النعامة</label>
+                  <select id="ad-city">
+                    <option value="النعامة">النعامة</option>
+                    <option value="عين الصفراء">عين الصفراء</option>
+                    <option value="مشرية">مشرية</option>
+                    <option value="جنين بورزق">جنين بورزق</option>
+                    <option value="البيوض">البيوض</option>
+                    <option value="مغرار">مغرار</option>
+                    <option value="صفيصيفة">صفيصيفة</option>
+                    <option value="قصدير">قصدير</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ad-contact">رقم الهاتف / وسيلة التواصل</label>
+                  <input id="ad-contact" type="text" placeholder="مثال: 06xx xx xx xx" required>
+                </div>
+              </div>
+
+              <div>
+                <label for="ad-desc">وصف مختصر</label>
+                <textarea id="ad-desc" placeholder="اكتب تفاصيل مهمة: الحالة، مدة الاستعمال، أي ملاحظات أخرى..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="align-self:flex-start;">
+                عرض معاينة الإعلان (لا يتم الحفظ بعد)
+              </button>
+              <p style="font-size:0.8rem;color:var(--muted);">
+                الإعلان لن يُحفظ في أي قاعدة بيانات، بل تظهر لك معاينة فقط أسفل النموذج.
+              </p>
+            </form>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">معاينة إعلانك</h3>
+            <p class="card-text" style="margin-bottom:0.5rem;">
+              بعد ملء النموذج والضغط على الزر، ستظهر هنا معاينة لشكل إعلانك كما سيظهر في "أحدث الإعلانات".
+            </p>
+            <div id="preview-area" style="font-size:0.9rem;color:var(--muted);">
+              لم تقم بعد بملء النموذج. 👇<br>
+              جرّب كتابة عنوان، تحديد نوع الإعلان، السعر، والبلدية، ثم اضغط على زر المعاينة.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- أحدث الإعلانات (ثابتة في الكود) -->
+    <section id="latest-ads">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-eyebrow">أحدث الإعلانات (مثال)</div>
+          <h2 class="section-title">بعض الإعلانات داخل ولاية النعامة</h2>
+          <p class="section-subtitle">
+            هذه أمثلة مكتوبة داخل الكود فقط. لاحقًا يمكنك ربط الموقع بقاعدة بيانات لعرض إعلانات حقيقية يضيفها الناس.
+          </p>
+        </header>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">📱</div>
+            <h3 class="card-title">بيع هاتف شاومي ريدمي نوت 10</h3>
+            <p class="card-text">
+              الهاتف في حالة جيدة جدًا، 128GB، مع الشاحن والكارتونة الأصلية.
+            </p>
+            <div class="ad-meta">النوع: بيع • الفئة: إلكترونيات • البلدية: النعامة</div>
+            <div class="ad-price">السعر: 28,000 دج</div>
+            <div class="ad-contact">للتواصل: 06xx xx xx xx</div>
+            <div class="ad-chip">إعلان مثال</div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🚗</div>
+            <h3 class="card-title">طلب شراء سيارة صغيرة للعمل</h3>
+            <p class="card-text">
+              أبحث عن سيارة صغيرة بحالة جيدة بسعر معقول للاستعمال اليومي داخل الولاية.
+            </p>
+            <div class="ad-meta">النوع: شراء • الفئة: سيارات • البلدية: عين الصفراء</div>
+            <div class="ad-price">الميزانية: حتى 120,000 دج</div>
+            <div class="ad-contact">للتواصل: 07xx xx xx xx</div>
+            <div class="ad-chip">إعلان مثال</div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🏠</div>
+            <h3 class="card-title">كراء شقة F3 مفروشة</h3>
+            <p class="card-text">
+              شقة مفروشة F3 قريبة من وسط المدينة، ملائمة لعائلة صغيرة أو طلبة.
+            </p>
+            <div class="ad-meta">النوع: إيجار • الفئة: عقارات • البلدية: مشرية</div>
+            <div class="ad-price">السعر: 25,000 دج / شهر</div>
+            <div class="ad-contact">للتواصل: 05xx xx xx xx</div>
+            <div class="ad-chip">إعلان مثال</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- كيف يعمل -->
+    <section id="how-it-works">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-eyebrow">كيف يعمل؟</div>
+          <h2 class="section-title">طريقة استعمال سوق النعامة</h2>
+          <p class="section-subtitle">
+            الفكرة بسيطة جدًا: الموقع يجمع بين البائعين والمشترين داخل نفس الولاية،
+            والتواصل يكون مباشرة عبر رقم الهاتف أو وسيلة التواصل التي يضعها صاحب الإعلان.
+          </p>
+        </header>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🔎</div>
+            <h3 class="card-title">1. اختر الفئة</h3>
+            <p class="card-text">
+              حدد إن كان إعلانك بيع أو شراء، ثم اختر الفئة المناسبة: سيارات، إلكترونيات، عقارات، أثاث أو أخرى.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✏️</div>
+            <h3 class="card-title">2. اكتب تفاصيل واضحة</h3>
+            <p class="card-text">
+              اذكر أهم التفاصيل: الحالة، السعر، البلدية داخل النعامة، ورقم الهاتف أو وسيلة تواصل مضمونة.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📞</div>
+            <h3 class="card-title">3. تواصل مباشر</h3>
+            <p class="card-text">
+              من يرى إعلانك يتواصل معك مباشرة خارج الموقع. الموقع مجرد وسيط لعرض الإعلانات فقط.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        © 2026 <strong>سوق النعامة</strong> – منصة تجريبية للبيع والشراء داخل ولاية النعامة فقط. <br>
+        هذا المشروع إهداء من <strong>نعيمي إلياس</strong> لأبناء ولايته. <br>
+        وهذا الموقع إهداء إلى نفسي: <strong>نعيمي إلياس</strong>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // معاينة الإعلان (بدون تخزين فعلي)
+    function previewAd(event) {
+      event.preventDefault();
+
+      const title = document.getElementById("ad-title").value.trim();
+      const type = document.getElementById("ad-type").value;
+      const category = document.getElementById("ad-category").value;
+      const price = document.getElementById("ad-price").value.trim();
+      const city = document.getElementById("ad-city").value;
+      const contact = document.getElementById("ad-contact").value.trim();
+      const desc = document.getElementById("ad-desc").value.trim();
+      const preview = document.getElementById("preview-area");
+
+      let priceText = price ? `السعر: ${price} دج` : "السعر: لم يُحدّد";
+      const html = `
+        <div style="border-radius:12px;border:1px solid var(--border);padding:0.7rem;background:rgba(15,23,42,0.9);">
+          <strong style="color:#e5e7eb;font-size:0.95rem;">${title}</strong>
+          <p style="margin:0.25rem 0 0.35rem;font-size:0.85rem;color:var(--muted);">${desc}</p>
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.25rem;">
+            النوع: ${type} • الفئة: ${category} • البلدية: ${city}
+          </div>
+          <div style="font-size:0.85rem;color:#22c55e;margin-bottom:0.2rem;">
+            ${priceText}
+          </div>
+          <div style="font-size:0.8rem;color:#e5e7eb;">
+            للتواصل: ${contact}
+          </div>
+        </div>
+      `;
+      preview.innerHTML = html;
+    
